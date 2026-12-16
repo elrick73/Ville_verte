@@ -3,6 +3,7 @@
     require_once __DIR__ . '/../config/db.php';
     require_once __DIR__ . '/auth.php';
     require_once __DIR__ . '/jeu.php';
+    require_once __DIR__ . '/mail.php';
     demarrer_session();
     $con = db_connect();
 

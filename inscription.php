@@ -6,6 +6,7 @@
         }
         rediriger('inscription.php', "Échec de l'inscription. Vérifiez les champs ou si le compte existe déjà.", 'error');
     }
+    envoyer_mail($_POST['email'], 'Bienvenue', 'Bonjour ' . $_POST['pseudo'] . ', ton compte est créé.');
     debut_page('Inscription');
 ?>
 <div class="auth-wrapper"><div class="auth-card">
