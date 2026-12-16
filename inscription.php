@@ -2,11 +2,15 @@
     require_once __DIR__ . '/includes/commun.php';
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (inscrire_utilisateur($con, $_POST['pseudo'] ?? '', $_POST['email'] ?? '', $_POST['mot_de_passe'] ?? '')) {
+            $pseudo_mail = str_replace(["\r", "\n"], '', trim($_POST['pseudo'] ?? ''));
+            $email_mail = str_replace(["\r", "\n"], '', trim($_POST['email'] ?? ''));
+            if (!envoyer_mail($email_mail, 'Bienvenue', 'Bonjour ' . $pseudo_mail . ', ton compte est créé.')) {
+                error_log('Mail de bienvenue non envoyé à ' . $email_mail);
+            }
             rediriger('connexion.php', 'Inscription réussie ! Vous pouvez vous connecter.');
         }
         rediriger('inscription.php', "Échec de l'inscription. Vérifiez les champs ou si le compte existe déjà.", 'error');
     }
-    envoyer_mail($_POST['email'], 'Bienvenue', 'Bonjour ' . $_POST['pseudo'] . ', ton compte est créé.');
     debut_page('Inscription');
 ?>
 <div class="auth-wrapper"><div class="auth-card">
