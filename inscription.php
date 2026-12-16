@@ -16,9 +16,18 @@
 <div class="auth-wrapper"><div class="auth-card">
     <h2>Inscription</h2>
     <form method="POST">
-        <div class="champ"><label>Pseudo (3 à 30 caractères)</label><input type="text" name="pseudo" required></div>
-        <div class="champ"><label>Email</label><input type="email" name="email" required></div>
-        <div class="champ"><label>Mot de passe (8 minimum)</label><input type="password" name="mot_de_passe" required></div>
+        <div class="champ">
+            <label>Pseudo (3 à 30 caractères)</label>
+            <input type="text" name="pseudo" required>
+        </div>
+        <div class="champ">
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+        <div class="champ">
+            <label>Mot de passe (8 minimum)</label>
+            <input type="password" name="mot_de_passe" required>
+        </div>
         <button type="submit">Créer le compte</button>
     </form>
     <p class="auth-switch">Déjà un compte ? <a class="btn-lien" href="connexion.php">Connexion</a></p>
